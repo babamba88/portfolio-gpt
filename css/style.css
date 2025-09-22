@@ -1,0 +1,341 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:root {
+  --bg: #0b0b0b;
+  --card: #ffffff;
+  --text: #111;
+  --muted: #666;
+  --line: #e9e9e9;
+  --accent: #ff6a2a;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial,
+    sans-serif;
+  color: var(--text);
+  background: #fff;
+  line-height: 1.5;
+}
+
+.muted {
+  opacity: 0.85;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.wrap {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-inner {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+.section-heading {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* -------------------- Global Background -------------------- */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../img/main-100.jpg") center/cover no-repeat;
+}
+
+.page-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.25) 35%,
+    rgba(0, 0, 0, 0.1) 60%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  pointer-events: none;
+}
+
+/* -------------------- Header -------------------- */
+.header {
+  position: fixed; /* sticky 대신 fixed */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.3); /* 필요하면 투명도 조절 */
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo > a {
+  font-weight: 800;
+  color: #e7e7e7;
+}
+
+.gnb {
+  display: flex;
+  gap: 30px;
+}
+
+.gnb a {
+  font-weight: 600;
+  font-size: 14px;
+  opacity: 0.9;
+  color: #fff;
+}
+
+.gnb a:hover {
+  opacity: 1;
+}
+
+/* -------------------- Hero -------------------- */
+.hero-slab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #fff;
+  height: 100vh;
+}
+
+.hero-inner {
+  width: min(1100px, 92%);
+}
+
+.hero-title {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.hero-sub {
+  margin-top: 12px;
+  opacity: 0.9;
+}
+
+/* -------------------- Project Section -------------------- */
+.project-section {
+  padding: 56px 0;
+}
+
+.surface {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  padding: 20px;
+}
+
+.surface-weak {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.section-title {
+  text-align: center;
+  font-weight: 800;
+  color: #222;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 14px 10px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+/* 컨테이너 */
+
+.main {
+  position: relative;
+  width: 100%;
+  height: 2200px;
+}
+.portfolio-canvas {
+  position: relative;
+  width: 90%;
+  height: 2100px;
+  background: #ffffff;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 20px;
+}
+
+.pc-inner {
+  width: 95%;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* 카테고리 라인 */
+.pc-categories {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 200px;
+}
+
+.pc-catlist {
+  display: flex;
+  width: 100%;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  gap: 30px; /* li 사이 간격 */
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+.pc-catlist ul {
+}
+.pc-catlist > ul > li {
+}
+
+.pc-catlist > li.is-active {
+}
+
+/* 카드 그리드 */
+.pc-grid {
+  top: 50px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 24px;
+  position: relative;
+}
+
+.pc-item {
+  position: relative;
+}
+
+/* 디바이스 프레임 */
+.device {
+  background: #ffffff;
+  border: 1px solid #e9e9e9;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.device::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+/* 화면(이미지) */
+.device img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+/* 기울기 */
+.tilt-left {
+  transform: rotate(-6deg);
+}
+
+.tilt-right {
+  transform: rotate(6deg);
+}
+
+.tilt-none {
+  transform: rotate(0deg);
+}
+
+/* 호버 */
+.device:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.16);
+}
+
+/* -------------------- Footer -------------------- */
+.footer {
+  color: #fff;
+  padding: 36px 0 56px;
+}
+
+.footer-inner {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.social-links {
+  display: flex;
+  gap: 14px;
+  font-weight: 700;
+}
+
+.social-links a {
+  opacity: 0.9;
+}
+
+.social-links a:hover {
+  opacity: 1;
+}
